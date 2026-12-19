@@ -1,6 +1,7 @@
 from typing import List, Optional
 
 from .libvmi import VmiInfo, get_dll_cmdline_args
+from .qmp_monitor import get_drakvuf_qmp_socket_path
 from .version_detection import DrakvufVersionInfo
 
 
@@ -29,6 +30,10 @@ def get_base_drakvuf_cmdline(
         vm_name,
     ]
     args.extend(get_dll_cmdline_args(drakvuf_version_info))
+    qmp_socket_path = get_drakvuf_qmp_socket_path(vm_name)
+    # A VM started before its configuration had the monitor has no socket
+    if drakvuf_version_info.supports_qmp_socket and qmp_socket_path.exists():
+        args.extend(["--qmp-socket", qmp_socket_path.as_posix()])
     if exec_cmd is not None:
         if start_method == "createproc":
             exec_args = ["-m", "createproc", "-e", exec_cmd]

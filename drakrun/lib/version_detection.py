@@ -15,6 +15,8 @@ class DrakvufVersionInfo:
     supports_shellexec_verb: bool
     # https://github.com/tklengyel/drakvuf/commit/8107f115d35311d483e314f48c3b172e094ec6e9
     supports_clr64: bool
+    # QMP monitor of the device model that is DRAKVUF's alone
+    supports_qmp_socket: bool
     debug_build: bool
 
 
@@ -46,6 +48,7 @@ def get_drakvuf_version() -> DrakvufVersionInfo:
 
     supports_shellexec_verb = "-V <shellexec verb>" in help_string
     supports_clr64 = "--json-clr-64 <path to json>" in help_string
+    supports_qmp_socket = "--qmp-socket <path>" in help_string
     debug_build = "-v, --verbose" in help_string
     return DrakvufVersionInfo(
         major=major,
@@ -53,6 +56,7 @@ def get_drakvuf_version() -> DrakvufVersionInfo:
         build=build,
         supports_shellexec_verb=supports_shellexec_verb,
         supports_clr64=supports_clr64,
+        supports_qmp_socket=supports_qmp_socket,
         debug_build=debug_build,
     )
 
